@@ -1,36 +1,66 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Ceylon Wealth Capital (Pvt) Ltd. — Corporate Website
 
-## Getting Started
+A multi-page corporate website built with Next.js App Router, TypeScript, Tailwind CSS, Framer Motion, and Zod.
 
-First, run the development server:
+## Route Architecture
+
+- `/` — Home
+- `/about` — About Us
+- `/vision` — Our Vision
+- `/mission` — Our Mission
+- `/our-values` — Our Values
+- `/our-approach` — Our Approach
+- `/services` — Services Overview
+- `/services/[slug]` — Individual Service Details (data-driven, returns 404 when unpublished)
+- `/insights` — Insights Listing
+- `/insights/[slug]` — Individual Article Details (data-driven, returns 404 when unpublished)
+- `/contact` — Contact Us (with validated enquiry form & `/api/contact`)
+- `/privacy-policy` — Privacy Policy
+- `/disclaimer` — Disclaimer
+- `/terms-and-conditions` — Terms & Conditions
+- Custom 404 Not Found page (`src/app/not-found.tsx`)
+
+## Central Content Management
+
+All corporate copy, services, insights, and legal notices are managed centrally under `src/content/`:
+
+- `src/content/company.ts` — Brand identity, hero, vision, mission, values, approach, and verified contact details
+- `src/content/navigation.ts` — Header dropdowns and footer navigation
+- `src/content/services.ts` — Approved services registry (`published: true` required to display)
+- `src/content/insights.ts` — Approved insights/articles registry (`published: true` required to display)
+- `src/content/legal.ts` — Editable legal documents marked for corporate/legal review
+
+## Environment Variables
+
+Copy `.env.example` to `.env.local` and configure:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+NEXT_PUBLIC_SITE_URL=https://your-verified-domain.com
+RESEND_API_KEY=re_xxxxxxxxx
+CONTACT_TO_EMAIL=enquiries@your-verified-domain.com
+CONTACT_FROM_EMAIL=website@your-verified-domain.com
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Local Development
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm install
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-## Learn More
+## Verification & Production Build
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npx tsc --noEmit
+npm run lint
+npm run build
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Deploying to Vercel
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Push the repository to GitHub, GitLab, or Bitbucket.
+2. Import the project in [Vercel](https://vercel.com/).
+3. Add `NEXT_PUBLIC_SITE_URL`, `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, and `CONTACT_FROM_EMAIL` in Project Settings -> Environment Variables.
+4. Deploy.
