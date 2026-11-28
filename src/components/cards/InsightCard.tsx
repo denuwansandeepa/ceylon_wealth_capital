@@ -64,7 +64,7 @@ export function InsightCard({ article, featured = false }: InsightCardProps) {
   }
 
   return (
-    <article className="group flex flex-col border border-grey-light bg-white-pure transition-all duration-300 hover:border-gold-primary/50">
+    <article className="group flex flex-col border border-grey-light bg-white-pure transition-all duration-500 ease-out hover:-translate-y-1 hover:border-gold-primary/60 hover:shadow-xl hover:shadow-navy-onyx/5">
       <Link
         href={`/insights/${article.slug}`}
         className="relative aspect-[16/10] w-full overflow-hidden bg-navy-onyx"

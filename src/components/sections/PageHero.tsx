@@ -1,5 +1,9 @@
+"use client";
+
+import { motion, useReducedMotion } from "framer-motion";
 import { Breadcrumb, type BreadcrumbItem } from "@/components/ui/Breadcrumb";
 import { Container } from "@/components/ui/Container";
+import { LUXURY_EASE } from "@/components/ui/MotionPrimitives";
 
 interface PageHeroProps {
   eyebrow: string;
@@ -7,6 +11,7 @@ interface PageHeroProps {
   description?: string;
   breadcrumbs: BreadcrumbItem[];
   note?: string;
+  compact?: boolean;
 }
 
 export function PageHero({
@@ -15,12 +20,30 @@ export function PageHero({
   description,
   breadcrumbs,
   note,
+  compact = false,
 }: PageHeroProps) {
+  const prefersReducedMotion = useReducedMotion();
+
+  const reveal = (delay: number) =>
+    prefersReducedMotion
+      ? {}
+      : {
+          initial: { opacity: 0, y: 14 },
+          animate: { opacity: 1, y: 0 },
+          transition: { duration: 0.55, delay, ease: LUXURY_EASE },
+        };
+
   return (
-    <section className="relative overflow-hidden bg-navy-onyx pb-16 pt-32 text-white-pure sm:pb-20 sm:pt-40 lg:pb-24 lg:pt-44">
+    <section
+      className={
+        compact
+          ? "relative overflow-hidden bg-navy-onyx pb-12 pt-32 text-white-pure sm:pb-14 sm:pt-36"
+          : "relative overflow-hidden bg-navy-onyx pb-16 pt-36 text-white-pure sm:pb-20 sm:pt-44 lg:pb-24 lg:pt-48"
+      }
+    >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_85%_15%,rgba(181,139,67,0.14),transparent_55%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_85%_15%,rgba(181,139,67,0.12),transparent_55%)]"
       />
       <div
         aria-hidden="true"
@@ -28,30 +51,44 @@ export function PageHero({
       />
 
       <Container className="relative">
-        <Breadcrumb items={breadcrumbs} theme="dark" />
+        <motion.div {...reveal(0)}>
+          <Breadcrumb items={breadcrumbs} theme="dark" />
+        </motion.div>
 
         <div className="mt-8 max-w-3xl">
-          <div className="mb-4 flex items-center gap-3">
+          <motion.div
+            {...reveal(0.06)}
+            className="mb-4 flex items-center gap-3"
+          >
             <span aria-hidden="true" className="h-px w-8 bg-gold-primary" />
             <span className="text-xs font-medium uppercase tracking-[0.22em] text-gold-champagne">
               {eyebrow}
             </span>
-          </div>
+          </motion.div>
 
-          <h1 className="font-serif text-3xl font-medium leading-[1.15] tracking-[-0.015em] text-white-pure sm:text-5xl lg:text-[3.25rem]">
+          <motion.h1
+            {...reveal(0.12)}
+            className="font-display-page font-medium text-white-pure"
+          >
             {title}
-          </h1>
+          </motion.h1>
 
           {description && (
-            <p className="mt-6 max-w-2xl text-base leading-relaxed text-gold-soft/85 sm:text-lg">
+            <motion.p
+              {...reveal(0.18)}
+              className="mt-6 max-w-2xl text-base leading-relaxed text-gold-soft/85 sm:text-lg"
+            >
               {description}
-            </p>
+            </motion.p>
           )}
 
           {note && (
-            <p className="mt-6 inline-block border border-gold-champagne/25 bg-navy-primary/60 px-3.5 py-1.5 text-xs tracking-wide text-gold-champagne">
+            <motion.p
+              {...reveal(0.24)}
+              className="mt-6 inline-block border border-gold-champagne/25 bg-navy-midnight/80 px-3.5 py-1.5 text-xs tracking-wide text-gold-champagne"
+            >
               {note}
-            </p>
+            </motion.p>
           )}
         </div>
       </Container>

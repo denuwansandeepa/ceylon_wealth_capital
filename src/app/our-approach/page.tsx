@@ -31,10 +31,10 @@ export default function OurApproachPage() {
       />
 
       {/* Visual Storytelling Intro */}
-      <section className="bg-white-pure py-20 sm:py-24">
+      <section className="bg-white-pure py-24 sm:py-32">
         <Container>
           <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
-            <Reveal className="lg:col-span-6">
+            <Reveal className="lg:col-span-5">
               <SectionHeading
                 eyebrow="Methodology"
                 title="Clarity Before Action. Continuity Beyond Day One."
@@ -42,26 +42,26 @@ export default function OurApproachPage() {
               />
             </Reveal>
 
-            <Reveal delay={0.1} className="lg:col-span-6">
+            <Reveal delay={0.1} className="lg:col-span-7">
               <ImageComposition
                 src={companyContent.approachPreview.image}
                 alt={companyContent.approachPreview.imageAlt}
-                aspect="landscape"
+                aspect="wide"
               />
             </Reveal>
           </div>
         </Container>
       </section>
 
-      {/* Four Approach Pillars */}
-      <section className="border-t border-grey-light bg-white-off py-20 sm:py-28">
+      {/* Four Approach Pillars — Clean Architectural Blocks on Warm Ivory */}
+      <section className="border-t border-grey-light bg-ivory py-24 sm:py-32">
         <Container>
-          <div className="grid gap-8 md:grid-cols-2">
+          <div className="grid gap-8 md:grid-cols-2 lg:gap-10">
             {approach.pillars.map((pillar, index) => (
               <Reveal
                 key={pillar.id}
-                delay={index * 0.08}
-                className="border border-grey-light bg-white-pure p-8 sm:p-10"
+                delay={index * 0.06}
+                className="border border-grey-light bg-white-pure p-8 sm:p-12"
               >
                 <div className="flex items-center justify-between border-b border-grey-light pb-5">
                   <span className="font-serif text-3xl text-gold-primary">
@@ -71,7 +71,7 @@ export default function OurApproachPage() {
                     {pillar.principle}
                   </span>
                 </div>
-                <h2 className="mt-6 font-serif text-2xl font-medium text-navy-primary">
+                <h2 className="mt-7 font-serif text-2xl font-medium text-navy-primary sm:text-[1.75rem]">
                   {pillar.title}
                 </h2>
                 <p className="mt-4 text-base leading-relaxed text-text-slate">

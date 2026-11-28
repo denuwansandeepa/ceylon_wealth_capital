@@ -3,7 +3,7 @@ import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import { PageHero } from "@/components/sections/PageHero";
 import { Container } from "@/components/ui/Container";
 import { ContactForm } from "@/components/forms/ContactForm";
-import { SecondaryButton } from "@/components/ui/Buttons";
+import { TextLinkButton } from "@/components/ui/Buttons";
 import { companyContent } from "@/content/company";
 import { buildPageMetadata } from "@/lib/metadata";
 
@@ -32,12 +32,13 @@ export default function ContactPage() {
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Contact Us" }]}
       />
 
-      <section className="bg-white-off py-20 sm:py-28">
+      {/* Dark & Light Split Composition */}
+      <section className="bg-ivory py-24 sm:py-32">
         <Container>
-          <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-            {/* Left Column — Corporate Identity & Verified Contact Details */}
-            <div className="space-y-8 lg:col-span-5">
-              <div className="border border-grey-light bg-white-pure p-8">
+          <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
+            {/* Left 5 Columns — Deep Onyx Navy Corporate Panel */}
+            <div className="flex flex-col justify-between border border-gold-primary/25 bg-navy-onyx p-8 text-white-pure sm:p-12 lg:col-span-5">
+              <div>
                 <div className="inline-block border border-gold-primary/25 bg-white-pure p-4">
                   <Image
                     src={companyContent.logoPath}
@@ -47,127 +48,136 @@ export default function ContactPage() {
                     className="h-14 w-auto object-contain"
                   />
                 </div>
-                <h2 className="mt-6 font-serif text-2xl font-medium text-navy-primary">
+
+                <h2 className="mt-8 font-serif text-2xl font-medium text-white-pure sm:text-3xl">
                   {companyContent.name}
                 </h2>
-                <p className="mt-3 text-sm leading-relaxed text-text-slate">
-                  We welcome considered corporate enquiries. Please use the form to direct your message to our team.
+                <p className="mt-4 text-sm leading-relaxed text-gold-soft/80 sm:text-base">
+                  We welcome considered corporate enquiries. Please use the form to direct your correspondence to our team.
                 </p>
-              </div>
 
-              <div className="border border-grey-light bg-white-pure p-8">
-                <p className="text-xs font-medium uppercase tracking-[0.2em] text-gold-primary">
-                  Corporate Information
-                </p>
-                <h3 className="mt-2 font-serif text-xl font-medium text-navy-primary">
-                  Direct Contact Details
-                </h3>
-
-                {hasVerifiedContact ? (
-                  <dl className="mt-6 space-y-5 text-sm">
-                    {contactDetails.email && (
-                      <div className="flex items-start gap-3.5">
-                        <Mail
-                          className="mt-0.5 h-4 w-4 shrink-0 text-gold-primary"
-                          aria-hidden="true"
-                        />
-                        <div>
-                          <dt className="text-xs uppercase tracking-wider text-text-slate">
-                            Email
-                          </dt>
-                          <dd className="mt-1 font-medium text-navy-primary">
-                            <a
-                              href={`mailto:${contactDetails.email}`}
-                              className="hover:text-gold-primary"
-                            >
-                              {contactDetails.email}
-                            </a>
-                          </dd>
-                        </div>
-                      </div>
-                    )}
-
-                    {contactDetails.phone && (
-                      <div className="flex items-start gap-3.5">
-                        <Phone
-                          className="mt-0.5 h-4 w-4 shrink-0 text-gold-primary"
-                          aria-hidden="true"
-                        />
-                        <div>
-                          <dt className="text-xs uppercase tracking-wider text-text-slate">
-                            Telephone
-                          </dt>
-                          <dd className="mt-1 font-medium text-navy-primary">
-                            {contactDetails.phone}
-                          </dd>
-                        </div>
-                      </div>
-                    )}
-
-                    {contactDetails.address && (
-                      <div className="flex items-start gap-3.5">
-                        <MapPin
-                          className="mt-0.5 h-4 w-4 shrink-0 text-gold-primary"
-                          aria-hidden="true"
-                        />
-                        <div>
-                          <dt className="text-xs uppercase tracking-wider text-text-slate">
-                            Registered Office
-                          </dt>
-                          <dd className="mt-1 text-text-dark">
-                            {contactDetails.address}
-                          </dd>
-                        </div>
-                      </div>
-                    )}
-
-                    {contactDetails.officeHours && (
-                      <div className="flex items-start gap-3.5">
-                        <Clock
-                          className="mt-0.5 h-4 w-4 shrink-0 text-gold-primary"
-                          aria-hidden="true"
-                        />
-                        <div>
-                          <dt className="text-xs uppercase tracking-wider text-text-slate">
-                            Office Hours
-                          </dt>
-                          <dd className="mt-1 text-text-dark">
-                            {contactDetails.officeHours}
-                          </dd>
-                        </div>
-                      </div>
-                    )}
-                  </dl>
-                ) : (
-                  <p className="mt-4 text-sm leading-relaxed text-text-slate">
-                    Official telephone, email, and office address details will be published here once formally confirmed by Ceylon Wealth Capital (Pvt) Ltd.
+                <div className="mt-10 border-t border-white-pure/10 pt-8">
+                  <p className="text-xs font-medium uppercase tracking-[0.22em] text-gold-champagne">
+                    Direct Contact Details
                   </p>
-                )}
 
-                {contactDetails.socialLinks.length > 0 && (
-                  <div className="mt-8 border-t border-grey-light pt-6">
-                    <p className="text-xs font-medium uppercase tracking-[0.18em] text-text-slate">
-                      Official Channels
+                  {hasVerifiedContact ? (
+                    <dl className="mt-6 space-y-5 text-sm">
+                      {contactDetails.email && (
+                        <div className="flex items-start gap-3.5">
+                          <Mail
+                            className="mt-0.5 h-4 w-4 shrink-0 text-gold-champagne"
+                            aria-hidden="true"
+                          />
+                          <div>
+                            <dt className="text-xs uppercase tracking-wider text-gold-soft/60">
+                              Email
+                            </dt>
+                            <dd className="mt-1 font-medium text-white-pure">
+                              <a
+                                href={`mailto:${contactDetails.email}`}
+                                className="hover:text-gold-champagne"
+                              >
+                                {contactDetails.email}
+                              </a>
+                            </dd>
+                          </div>
+                        </div>
+                      )}
+
+                      {contactDetails.phone && (
+                        <div className="flex items-start gap-3.5">
+                          <Phone
+                            className="mt-0.5 h-4 w-4 shrink-0 text-gold-champagne"
+                            aria-hidden="true"
+                          />
+                          <div>
+                            <dt className="text-xs uppercase tracking-wider text-gold-soft/60">
+                              Telephone
+                            </dt>
+                            <dd className="mt-1 font-medium text-white-pure">
+                              {contactDetails.phone}
+                            </dd>
+                          </div>
+                        </div>
+                      )}
+
+                      {contactDetails.address && (
+                        <div className="flex items-start gap-3.5">
+                          <MapPin
+                            className="mt-0.5 h-4 w-4 shrink-0 text-gold-champagne"
+                            aria-hidden="true"
+                          />
+                          <div>
+                            <dt className="text-xs uppercase tracking-wider text-gold-soft/60">
+                              Registered Office
+                            </dt>
+                            <dd className="mt-1 text-gold-soft/85">
+                              {contactDetails.address}
+                            </dd>
+                          </div>
+                        </div>
+                      )}
+
+                      {contactDetails.officeHours && (
+                        <div className="flex items-start gap-3.5">
+                          <Clock
+                            className="mt-0.5 h-4 w-4 shrink-0 text-gold-champagne"
+                            aria-hidden="true"
+                          />
+                          <div>
+                            <dt className="text-xs uppercase tracking-wider text-gold-soft/60">
+                              Office Hours
+                            </dt>
+                            <dd className="mt-1 text-gold-soft/85">
+                              {contactDetails.officeHours}
+                            </dd>
+                          </div>
+                        </div>
+                      )}
+                    </dl>
+                  ) : (
+                    <p className="mt-4 text-sm leading-relaxed text-gold-soft/75">
+                      Official telephone, email, and office address details will be published here once formally confirmed by Ceylon Wealth Capital (Pvt) Ltd.
                     </p>
-                    <div className="mt-3 flex flex-wrap gap-4">
-                      {contactDetails.socialLinks.map((social) => (
-                        <a
-                          key={social.platform}
-                          href={social.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-sm font-medium text-navy-primary transition-colors hover:text-gold-primary"
-                        >
-                          {social.platform}
-                        </a>
-                      ))}
+                  )}
+
+                  {contactDetails.socialLinks.length > 0 && (
+                    <div className="mt-8 border-t border-white-pure/10 pt-6">
+                      <p className="text-xs font-medium uppercase tracking-[0.18em] text-gold-soft/65">
+                        Official Channels
+                      </p>
+                      <div className="mt-3 flex flex-wrap gap-5">
+                        {contactDetails.socialLinks.map((social) => (
+                          <a
+                            key={social.platform}
+                            href={social.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-sm font-medium text-gold-champagne transition-colors hover:text-white-pure"
+                          >
+                            {social.platform}
+                          </a>
+                        ))}
+                      </div>
                     </div>
-                  </div>
-                )}
+                  )}
+                </div>
               </div>
+
+              <div className="mt-10 border-t border-white-pure/10 pt-6">
+                <TextLinkButton href="/about" theme="dark">
+                  Explore Corporate Profile
+                </TextLinkButton>
+              </div>
+            </div>
+
+            {/* Right 7 Columns — Pure White Enquiry Form */}
+            <div className="lg:col-span-7">
+              <ContactForm />
 
               {contactDetails.address && contactDetails.mapEmbedUrl && (
-                <div className="overflow-hidden border border-grey-light bg-white-pure p-2">
+                <div className="mt-8 overflow-hidden border border-grey-light bg-white-pure p-2">
                   <iframe
                     title="Office Location Map"
                     src={contactDetails.mapEmbedUrl}
@@ -177,25 +187,6 @@ export default function ContactPage() {
                 </div>
               )}
             </div>
-
-            {/* Right Column — Contact Enquiry Form */}
-            <div className="lg:col-span-7">
-              <ContactForm />
-            </div>
-          </div>
-
-          <div className="mt-16 flex flex-col items-start justify-between gap-6 border border-grey-light bg-white-pure p-8 sm:flex-row sm:items-center sm:p-10">
-            <div>
-              <h2 className="font-serif text-2xl font-medium text-navy-primary">
-                Looking for Corporate Overview Information?
-              </h2>
-              <p className="mt-2 text-sm text-text-slate">
-                Explore our corporate philosophy, vision, mission, and values.
-              </p>
-            </div>
-            <SecondaryButton href="/about" showArrow>
-              About Us
-            </SecondaryButton>
           </div>
         </Container>
       </section>

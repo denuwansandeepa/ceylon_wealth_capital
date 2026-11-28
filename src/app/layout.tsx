@@ -2,6 +2,10 @@ import type { Metadata } from "next";
 import { DM_Sans, Playfair_Display } from "next/font/google";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import {
+  MotionProvider,
+  ScrollProgressBar,
+} from "@/components/ui/MotionPrimitives";
 import { companyContent } from "@/content/company";
 import { getMainNavigation } from "@/content/navigation";
 import { getSiteUrl } from "@/lib/metadata";
@@ -22,7 +26,7 @@ const dmSans = DM_Sans({
 const siteUrl = getSiteUrl();
 
 export const metadata: Metadata = {
-  ...(siteUrl ? { metadataBase: new URL(siteUrl) } : {}),
+  metadataBase: new URL(siteUrl || "http://localhost:3000"),
   title: {
     default: companyContent.seo.defaultTitle,
     template: companyContent.seo.titleTemplate,
@@ -65,20 +69,23 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${playfair.variable} ${dmSans.variable}`}>
       <body className="flex min-h-screen flex-col bg-white-pure font-sans text-text-dark">
-        <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-navy-primary focus:px-4 focus:py-2 focus:text-sm focus:text-white-pure"
-        >
-          Skip to main content
-        </a>
+        <MotionProvider>
+          <ScrollProgressBar />
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-navy-primary focus:px-4 focus:py-2 focus:text-sm focus:text-white-pure"
+          >
+            Skip to main content
+          </a>
 
-        <Header navItems={navItems} />
+          <Header navItems={navItems} />
 
-        <main id="main-content" className="flex-1">
-          {children}
-        </main>
+          <main id="main-content" className="flex-1">
+            {children}
+          </main>
 
-        <Footer />
+          <Footer />
+        </MotionProvider>
 
         <script
           type="application/ld+json"

@@ -26,9 +26,9 @@ export function EmptyState({
   secondaryCta,
 }: EmptyStateProps) {
   return (
-    <div className="border border-grey-light bg-white-off/70 px-6 py-12 sm:px-12 sm:py-16">
+    <div className="border border-grey-light bg-white-pure px-6 py-14 sm:px-12 sm:py-16">
       <div className="mx-auto max-w-2xl text-center">
-        <div className="mx-auto mb-6 flex h-12 w-12 items-center justify-center border border-gold-primary/35 bg-white-pure text-gold-primary">
+        <div className="mx-auto mb-6 flex h-12 w-12 items-center justify-center border border-gold-primary/35 bg-ivory text-gold-primary">
           <Icon className="h-5 w-5" aria-hidden="true" />
         </div>
         <p className="text-xs font-medium uppercase tracking-[0.22em] text-gold-primary">

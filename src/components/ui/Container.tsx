@@ -15,10 +15,10 @@ export function Container({
   return (
     <div
       className={cn(
-        "mx-auto w-full px-5 sm:px-8 lg:px-12",
+        "mx-auto w-full px-5 sm:px-8 lg:px-12 xl:px-16",
         size === "narrow" && "max-w-4xl",
-        size === "default" && "max-w-7xl",
-        size === "wide" && "max-w-[1400px]",
+        size === "default" && "max-w-[1400px]",
+        size === "wide" && "max-w-[1480px]",
         className
       )}
     >

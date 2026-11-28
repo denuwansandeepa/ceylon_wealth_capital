@@ -16,11 +16,12 @@ export function LegalPageLayout({ document }: LegalPageLayoutProps) {
         description={document.subtitle}
         breadcrumbs={[{ label: "Home", href: "/" }, { label: document.title }]}
         note={`Last Updated: ${document.lastUpdated}`}
+        compact
       />
 
       <section className="bg-white-pure py-16 sm:py-24">
         <Container size="narrow">
-          <div className="mb-12 border-l-2 border-gold-primary bg-white-off px-6 py-4 text-sm leading-relaxed text-text-slate">
+          <div className="mb-12 border-l-2 border-gold-primary bg-ivory px-6 py-4 text-sm leading-relaxed text-text-slate">
             {document.reviewNotice}
           </div>
 
@@ -35,7 +36,7 @@ export function LegalPageLayout({ document }: LegalPageLayoutProps) {
                     {section.title}
                   </h2>
                 </div>
-                <div className="mt-4 space-y-4 pl-0 text-base leading-relaxed text-text-slate sm:pl-9">
+                <div className="mt-4 space-y-4 pl-0 text-base leading-[1.75] text-text-slate sm:pl-9">
                   {section.paragraphs.map((paragraph) => (
                     <p key={paragraph}>{paragraph}</p>
                   ))}

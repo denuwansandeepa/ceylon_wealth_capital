@@ -34,10 +34,7 @@ export function SectionHeading({
             align === "center" && "justify-center"
           )}
         >
-          <span
-            aria-hidden="true"
-            className="h-px w-8 bg-gold-primary"
-          />
+          <span aria-hidden="true" className="h-px w-8 bg-gold-primary" />
           <span
             className={cn(
               "text-xs font-medium uppercase tracking-[0.22em]",
@@ -51,7 +48,7 @@ export function SectionHeading({
 
       <h2
         className={cn(
-          "font-serif text-3xl font-medium leading-[1.18] tracking-[-0.015em] sm:text-4xl lg:text-[2.65rem]",
+          "font-display-section font-medium",
           isDark ? "text-white-pure" : "text-navy-primary"
         )}
       >
@@ -61,7 +58,8 @@ export function SectionHeading({
       {description && (
         <p
           className={cn(
-            "mt-5 text-base leading-relaxed sm:text-lg",
+            "mt-5 max-w-2xl text-base leading-relaxed sm:text-[1.0625rem]",
+            align === "center" && "mx-auto",
             isDark ? "text-gold-soft/85" : "text-text-slate"
           )}
         >

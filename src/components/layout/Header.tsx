@@ -4,10 +4,12 @@ import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { Menu } from "lucide-react";
+import { motion } from "framer-motion";
+import { Facebook, Instagram, Mail, Menu, Phone } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { NavigationDropdown } from "@/components/navigation/NavigationDropdown";
 import { MobileNavigation } from "@/components/navigation/MobileNavigation";
+import { LUXURY_EASE } from "@/components/ui/MotionPrimitives";
 import { companyContent } from "@/content/company";
 import { cn } from "@/lib/utils";
 import type { NavItem } from "@/types";
@@ -20,6 +22,10 @@ export function Header({ navItems }: HeaderProps) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const pathname = usePathname();
+
+  const { email, phone, socialLinks } = companyContent.contactDetails;
+  const facebookUrl = socialLinks.find((s) => s.platform === "Facebook")?.url;
+  const instagramUrl = socialLinks.find((s) => s.platform === "Instagram")?.url;
 
   useEffect(() => {
     const handleScroll = () => {
@@ -38,13 +44,119 @@ export function Header({ navItems }: HeaderProps) {
     <>
       <header
         className={cn(
-          "fixed inset-x-0 top-0 z-40 transition-all duration-300",
+          "fixed inset-x-0 top-0 z-40 transition-all duration-500 ease-out",
           isScrolled
-            ? "border-b border-grey-light bg-white-pure/95 py-3 shadow-sm shadow-navy-onyx/5 backdrop-blur-md"
-            : "border-b border-white-pure/10 bg-navy-onyx/75 py-4 backdrop-blur-sm"
+            ? "border-b border-grey-light bg-white-pure/95 shadow-sm shadow-navy-onyx/5 backdrop-blur-md"
+            : "border-b border-white-pure/10 bg-navy-onyx/80 backdrop-blur-sm"
         )}
       >
-        <Container className="flex items-center justify-between gap-6">
+        {/* Top Utility Bar */}
+        <div
+          className={cn(
+            "overflow-hidden border-b transition-all duration-300",
+            isScrolled
+              ? "max-h-0 border-transparent opacity-0"
+              : "max-h-12 border-white-pure/10 bg-navy-onyx/95 opacity-100"
+          )}
+        >
+          <Container className="flex h-9 items-center justify-between gap-4 text-[11px] tracking-wide text-gold-soft/85 sm:text-xs">
+            <div className="flex items-center gap-4 sm:gap-6">
+              {email ? (
+                <a
+                  href={`mailto:${email}`}
+                  className="inline-flex items-center gap-1.5 transition-colors hover:text-gold-champagne"
+                >
+                  <Mail className="h-3.5 w-3.5 text-gold-primary" aria-hidden="true" />
+                  <span className="truncate">{email}</span>
+                </a>
+              ) : (
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center gap-1.5 transition-colors hover:text-gold-champagne"
+                >
+                  <Mail className="h-3.5 w-3.5 text-gold-primary" aria-hidden="true" />
+                  <span>Email Us</span>
+                </Link>
+              )}
+
+              <span aria-hidden="true" className="hidden h-3 w-px bg-white-pure/15 sm:inline-block" />
+
+              {phone ? (
+                <a
+                  href={`tel:${phone.replace(/\s+/g, "")}`}
+                  className="hidden items-center gap-1.5 transition-colors hover:text-gold-champagne sm:inline-flex"
+                >
+                  <Phone className="h-3.5 w-3.5 text-gold-primary" aria-hidden="true" />
+                  <span>{phone}</span>
+                </a>
+              ) : (
+                <Link
+                  href="/contact"
+                  className="hidden items-center gap-1.5 transition-colors hover:text-gold-champagne sm:inline-flex"
+                >
+                  <Phone className="h-3.5 w-3.5 text-gold-primary" aria-hidden="true" />
+                  <span>Contact</span>
+                </Link>
+              )}
+            </div>
+
+            <div className="flex items-center gap-3">
+              <span className="hidden text-[10px] uppercase tracking-[0.18em] text-gold-soft/55 md:inline">
+                Follow
+              </span>
+
+              {facebookUrl ? (
+                <a
+                  href={facebookUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Ceylon Wealth Capital on Facebook"
+                  className="inline-flex h-6 w-6 items-center justify-center text-gold-soft/80 transition-colors hover:text-gold-champagne"
+                >
+                  <Facebook className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+              ) : (
+                <Link
+                  href="/contact"
+                  aria-label="Facebook — Contact Ceylon Wealth Capital"
+                  title="Official Facebook link pending verification"
+                  className="inline-flex h-6 w-6 items-center justify-center text-gold-soft/65 transition-colors hover:text-gold-champagne"
+                >
+                  <Facebook className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
+              )}
+
+              {instagramUrl ? (
+                <a
+                  href={instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Ceylon Wealth Capital on Instagram"
+                  className="inline-flex h-6 w-6 items-center justify-center text-gold-soft/80 transition-colors hover:text-gold-champagne"
+                >
+                  <Instagram className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+              ) : (
+                <Link
+                  href="/contact"
+                  aria-label="Instagram — Contact Ceylon Wealth Capital"
+                  title="Official Instagram link pending verification"
+                  className="inline-flex h-6 w-6 items-center justify-center text-gold-soft/65 transition-colors hover:text-gold-champagne"
+                >
+                  <Instagram className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
+              )}
+            </div>
+          </Container>
+        </div>
+
+        {/* Main Navigation Bar */}
+        <Container
+          className={cn(
+            "flex items-center justify-between gap-6 transition-all duration-300",
+            isScrolled ? "py-3" : "py-3.5"
+          )}
+        >
           <Link
             href="/"
             aria-label={`${companyContent.name} — Home`}
@@ -102,16 +214,25 @@ export function Header({ navItems }: HeaderProps) {
                   )}
                 >
                   <span>{item.label}</span>
-                  <span
-                    aria-hidden="true"
-                    className={cn(
-                      "absolute inset-x-0 bottom-0 h-px origin-left transition-transform duration-300",
-                      isScrolled ? "bg-gold-primary" : "bg-gold-champagne",
-                      isActive
-                        ? "scale-x-100"
-                        : "scale-x-0 group-hover:scale-x-100"
-                    )}
-                  />
+                  {isActive ? (
+                    <motion.span
+                      layoutId="activeNavUnderline"
+                      transition={{ duration: 0.35, ease: LUXURY_EASE }}
+                      aria-hidden="true"
+                      className={cn(
+                        "absolute inset-x-0 bottom-0 h-px",
+                        isScrolled ? "bg-gold-primary" : "bg-gold-champagne"
+                      )}
+                    />
+                  ) : (
+                    <span
+                      aria-hidden="true"
+                      className={cn(
+                        "absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 transition-transform duration-300 group-hover:scale-x-100",
+                        isScrolled ? "bg-gold-primary" : "bg-gold-champagne"
+                      )}
+                    />
+                  )}
                 </Link>
               );
             })}
@@ -119,7 +240,7 @@ export function Header({ navItems }: HeaderProps) {
             <Link
               href="/contact"
               className={cn(
-                "ml-2 border px-5 py-2.5 text-xs font-medium uppercase tracking-[0.16em] transition-all duration-300",
+                "ml-2 border px-5 py-2.5 text-xs font-medium uppercase tracking-[0.16em] transition-all duration-300 active:scale-[0.98]",
                 isScrolled
                   ? "border-navy-primary bg-navy-primary text-white-pure hover:bg-navy-onyx"
                   : "border-gold-champagne/60 bg-gold-primary/15 text-gold-champagne hover:border-gold-champagne hover:bg-gold-primary hover:text-white-pure"

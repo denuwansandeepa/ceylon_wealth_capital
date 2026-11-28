@@ -30,14 +30,15 @@ export default function OurValuesPage() {
         note={values.draftNote}
       />
 
-      <section className="bg-white-pure py-20 sm:py-28">
+      {/* Editorial Numbered Values Ledger */}
+      <section className="bg-white-pure py-24 sm:py-32">
         <Container>
           <div className="divide-y divide-grey-light border-y border-grey-light">
             {values.items.map((value, index) => (
-              <Reveal key={value.id} delay={index * 0.06}>
-                <div className="grid gap-6 py-10 sm:py-12 lg:grid-cols-12 lg:items-baseline lg:gap-10">
-                  <div className="flex items-baseline gap-5 lg:col-span-4">
-                    <span className="font-serif text-2xl text-gold-primary">
+              <Reveal key={value.id} delay={index * 0.05}>
+                <div className="grid gap-6 py-11 sm:py-14 lg:grid-cols-12 lg:items-baseline lg:gap-10">
+                  <div className="flex items-baseline gap-6 lg:col-span-4">
+                    <span className="font-serif text-2xl text-gold-primary sm:text-3xl">
                       {value.number}
                     </span>
                     <h2 className="font-serif text-2xl font-medium text-navy-primary sm:text-3xl">
@@ -52,7 +53,7 @@ export default function OurValuesPage() {
                   </div>
 
                   <div className="lg:col-span-5">
-                    <p className="text-base leading-relaxed text-text-slate">
+                    <p className="max-w-xl text-base leading-relaxed text-text-slate sm:text-[1.0625rem]">
                       {value.description}
                     </p>
                   </div>
@@ -61,13 +62,13 @@ export default function OurValuesPage() {
             ))}
           </div>
 
-          <div className="mt-14 flex flex-wrap items-center justify-between gap-6 border border-grey-light bg-white-off p-8 sm:p-10">
+          <div className="mt-16 flex flex-col items-start justify-between gap-6 border border-grey-light bg-ivory p-8 sm:flex-row sm:items-center sm:p-12">
             <div>
               <h3 className="font-serif text-2xl font-medium text-navy-primary">
                 Continue Exploring Our Corporate Identity
               </h3>
-              <p className="mt-2 text-sm text-text-slate">
-                Learn more about how these principles inform our broader corporate approach.
+              <p className="mt-2 text-sm text-text-slate sm:text-base">
+                Learn how these principles inform our broader corporate approach.
               </p>
             </div>
             <div className="flex flex-wrap gap-4">
