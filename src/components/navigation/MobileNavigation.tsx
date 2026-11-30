@@ -78,15 +78,7 @@ export function MobileNavigation({
               />
             </Link>
 
-            <button
-              ref={closeButtonRef}
-              type="button"
-              onClick={onClose}
-              aria-label="Close navigation menu"
-              className="inline-flex h-11 w-11 items-center justify-center border border-gold-champagne/30 text-white-pure transition-colors hover:border-gold-champagne hover:text-gold-champagne"
-            >
-              <X className="h-5 w-5" aria-hidden="true" />
-            </button>
+           
           </div>
 
           <nav
